@@ -1,0 +1,23 @@
+{
+  "skill_name": "idea-to-project",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Freelancerlar için kişisel ERP uygulaması yapmak istiyorum. Finans, proje yönetimi, müşteri takibi, faturalama modülleri olacak. Flutter ve Supabase kullanacağım. Türkiye ve global pazar.",
+      "expected_output": "3 fazlı tam pipeline: Business Brief + Rakip Analizi (HTML/DOCX/Excel, 20 rakip) + Proje Blueprint (14 MD dosya + modül specleri). Tüm dosyalar tek klasörde organize.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "AI-powered online course platform. React/Next.js, Supabase. Features: course creation, AI tutoring, quizzes. Target: MENA + Turkey.",
+      "expected_output": "Full pipeline in English: Brief + CI analysis (Udemy, Coursera etc.) + Blueprint with Next.js App Router structure, 8+ modules, Supabase schema.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Restoran yönetim sistemi. Sipariş, masa, mutfak ekranı, stok, QR menü. Flutter mobile + tablet. Supabase backend.",
+      "expected_output": "Pipeline: Brief + CI (Toast, Square, ikas, Adisyo analizi) + Blueprint with restaurant-specific DB schema, real-time WebSocket, role-based access.",
+      "files": []
+    }
+  ]
+}

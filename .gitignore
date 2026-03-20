@@ -1,0 +1,6 @@
+node_modules/
+.npm-global/
+__pycache__/
+*.pyc
+.DS_Store
+output/
