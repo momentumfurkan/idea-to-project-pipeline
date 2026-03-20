@@ -8,7 +8,7 @@ description: |
 
 You are running the **complete pipeline** from raw idea to coding-ready project. This skill chains 3 phases automatically — the user gives an idea and walks away with everything.
 
-**CRITICAL: Do NOT stop between phases. Do NOT ask "devam edelim mi?" between phases. Run all 3 phases back-to-back automatically. Only ask questions in Phase 1 to understand the idea.**
+**FLOW RULE: Phases run automatically EXCEPT at defined "Decision Points" where you MUST pause and ask the user. Between decision points, keep working without interruption. Do NOT ask "devam edelim mi?" — only stop at the marked 🔷 Decision Points below.**
 
 ## Pipeline Overview
 
@@ -17,24 +17,38 @@ User: "Şu fikrim var: ..."
          │
          ▼
 ╔══════════════════════════════════════╗
-║  PHASE 1: IDEA CAPTURE (2-3 dk)     ║
-║  Fikri anla → kısa sorular sor →    ║
-║  Business Brief oluştur              ║
+║  PHASE 1: IDEA CAPTURE              ║
+║  Fikri anla → sorular sor           ║
+║  🔷 Kullanıcı onayı                 ║
 ╠══════════════════════════════════════╣
-║  PHASE 2: COMPETITIVE INTEL (10 dk)  ║
-║  20 rakip bul → özellik matrisi →   ║
-║  fiyat → şikayet → marka → tech →   ║
-║  HTML + DOCX + Excel üret            ║
+║  PHASE 2: COMPETITIVE INTEL         ║
+║  20 rakip bul → otomatik analiz     ║
+║  🔷 Rakip tech stack sunumu →       ║
+║     Kullanıcıdan tech stack kararı  ║
+║  → Kalan analizler otomatik         ║
+║  → HTML + DOCX + Excel üret         ║
 ╠══════════════════════════════════════╣
-║  PHASE 3: PROJECT BLUEPRINT (10 dk)  ║
-║  PRD → DB şema → API → mikro-       ║
-║  servisler → CLAUDE.md → rules →    ║
-║  multi-agent → roadmap üret          ║
+║  PHASE 3: PROJECT BLUEPRINT         ║
+║  🔷 Mimari desen + state mgmt       ║
+║     seçimi (önerilerle)             ║
+║  🔷 Modül haritası onayı            ║
+║  → PRD + DB + API + rules otomatik  ║
 ╚══════════════════════════════════════╝
          │
          ▼
 User: Masaüstünde tam proje klasörü hazır
 ```
+
+### Decision Points Summary
+
+Pipeline'da tam **4 karar noktası** var — sadece buralarda kullanıcıya sorulur:
+
+| # | Aşama | Ne Sorulur |
+|---|-------|-----------|
+| 🔷1 | Phase 1 sonu | Fikir özeti doğru mu? |
+| 🔷2 | Phase 2 ortası | Tech stack kararı (rakiplerin teknolojileri gösterilir, öneriler sunulur) |
+| 🔷3 | Phase 3 başı | Mimari desen + state management + UI kit seçimi |
+| 🔷4 | Phase 3 ortası | Modül haritası ve sprint planı onayı |
 
 ---
 
@@ -174,12 +188,46 @@ Using competitor data + brief's personas:
 - Color palette suggestions based on competitor brand positioning
 - Tagline/slogan ideas
 
-### Step 2.8: Tech Stack & Library Analysis
+### Step 2.8: Tech Stack & Library Analysis — Competitor Detection
 
-- Detect competitor tech stacks (StackShare, BuiltWith, job postings)
-- Research competitor UI kits and design systems
-- Recommend libraries/packages for user's tech stack (17 categories)
-- Recommend UI kits with comparison (component count, theming, dark mode, accessibility)
+First, detect competitor tech stacks:
+- Search StackShare, BuiltWith, job postings, engineering blogs, GitHub orgs
+- Research competitor UI kits and design systems (Storybook, Figma, component libraries)
+
+### 🔷 Decision Point 2: Tech Stack Kararı
+
+After competitor tech detection, **STOP and present to user:**
+
+```
+📊 Rakiplerin Teknoloji Haritası:
+
+| Rakip | Frontend | Mobile | Backend | Database | Cloud | AI | UI Kit |
+|-------|----------|--------|---------|----------|-------|----|--------|
+| Comp1 | React    | RN     | Node.js | Postgres | AWS   | OpenAI | MUI |
+| Comp2 | Vue      | Flutter| Django  | MongoDB  | GCP   | Custom | Vuetify |
+| Comp3 | Angular  | Native | Go      | Postgres | AWS   | - | Custom |
+| ...   | ...      | ...    | ...     | ...      | ...   | ... | ... |
+
+📌 Senin mevcut tercihin: [Phase 1'den gelen tech stack]
+
+💡 Önerilerim:
+• Frontend/Mobile: [Öneri + neden — popülerlik, ekosistem, rakip trendleri]
+• Backend: [Öneri + neden]
+• Database: [Öneri + neden]
+• AI/ML: [Öneri + neden]
+• UI Kit: [Öneri + neden — rakiplerin kullandığı vs alternatifler]
+
+Seçeneklerin:
+1. Mevcut tercihlerinle devam et ✅
+2. Önerilerimi kabul et
+3. Karışık seçim yap (hangilerini değiştirmek istediğini söyle)
+```
+
+**Wait for user's tech stack decision.** After they confirm:
+- Finalize the tech stack
+- Recommend libraries/packages for the chosen stack (17 categories)
+- Recommend UI kits for the chosen framework (component count, theming, dark mode, accessibility)
+- **Then continue automatically to 2.9**
 
 ### Step 2.9: Generate All CI Deliverables
 
@@ -213,6 +261,59 @@ Read the generation script templates from this skill's `references/` and produce
 
 **Goal:** Using the brief (Phase 1) and CI results (Phase 2), generate a complete project scaffold.
 
+### 🔷 Decision Point 3: Mimari & Teknoloji Seçimleri
+
+Before generating anything, **STOP and present architecture options:**
+
+Based on the chosen tech stack (from Decision Point 2) and competitor analysis, present:
+
+```
+🏗️ Mimari Kararlar
+
+1. MİMARİ DESEN
+   Rakiplerin yaklaşımları:
+   • [Comp1]: Clean Architecture + BLoC
+   • [Comp2]: MVVM + Provider
+   • [Comp3]: Feature-first + GetX
+
+   Seçeneklerin:
+   a) Clean Architecture (Önerilen ✅) — Katmanlı, test edilebilir, büyük projeler için ideal
+   b) MVVM — Daha basit, orta ölçek projeler
+   c) Hexagonal — Domain-heavy, iş kuralları ağır projeler
+
+2. STATE MANAGEMENT
+   Rakipler:
+   • [Comp1]: Redux / Zustand
+   • [Comp2]: BLoC
+   • [Comp3]: Riverpod
+
+   Seçeneklerin:
+   a) Riverpod (Önerilen ✅) — Modern, compile-safe, test kolay
+   b) BLoC — Battle-tested, event-driven
+   c) GetX — Kolay ama büyük projelerde karmaşık
+
+3. UI KİT / DESIGN SYSTEM
+   Rakiplerin kullandığı UI kitler:
+   • [Comp1]: Custom design system
+   • [Comp2]: Material + shadcn/ui
+   • [Comp3]: Ant Design
+
+   Seçeneklerin:
+   a) [Framework-specific top recommendation] (Önerilen ✅)
+   b) [Alternative 1]
+   c) [Alternative 2]
+   d) Custom design system (sıfırdan)
+
+4. BACKEND YAKLAŞIMI
+   a) Supabase (BaaS) — Hızlı, RLS, real-time built-in
+   b) Custom API — Tam kontrol, daha fazla iş
+   c) Hibrit — Supabase + Edge Functions for complex logic
+
+Hangilerini tercih ediyorsun? (Numara + harf ile cevapla, örn: "1a, 2a, 3a, 4a")
+```
+
+**Wait for user's architecture decisions.** Then proceed.
+
 ### Step 3.1: Create Blueprint Folder
 
 Create `[ProductName]_Blueprint/` with all files below.
@@ -232,10 +333,12 @@ Create `[ProductName]_Blueprint/` with all files below.
 
 ### Step 3.3: Architecture & Database
 
-**`03_ARCHITECTURE.md`**:
-- Architecture pattern (Clean Architecture / MVVM etc.) with WHY
+**`03_ARCHITECTURE.md`** (use the user's choices from Decision Point 3):
+- Chosen architecture pattern with WHY
 - Layer diagram, dependency rules
-- State management, error handling, caching, offline strategy
+- Chosen state management with patterns & examples
+- Chosen UI kit integration guide
+- Error handling, caching, offline strategy
 
 **`04_DATABASE_SCHEMA.md`**:
 - Every table: columns, types, nullable, defaults, descriptions
@@ -247,6 +350,37 @@ Create `[ProductName]_Blueprint/` with all files below.
 
 Read `references/database_patterns.md` for schema design patterns.
 
+### 🔷 Decision Point 4: Modül Haritası & Sprint Planı Onayı
+
+Before generating API contracts and module specs, **STOP and present the module map:**
+
+```
+📦 Modül Haritası — [ProductName]
+
+| # | Modül | Özellik Sayısı | Ekran | DB Tablo | Sprint | Karmaşıklık |
+|---|-------|---------------|-------|----------|--------|-------------|
+| 1 | auth | 5 | 3 | 2 | Sprint 0 | Orta |
+| 2 | dashboard | 8 | 2 | 1 | Sprint 1 | Orta |
+| 3 | [module] | X | X | X | Sprint X | High/Med/Low |
+| ... | ... | ... | ... | ... | ... | ... |
+
+Toplam: X modül, Y özellik, Z ekran, W tablo
+
+📅 Sprint Planı:
+• Sprint 0 (1 hafta): Altyapı + Auth
+• Sprint 1 (2 hafta): [Modules]
+• Sprint 2 (2 hafta): [Modules]
+• Sprint 3 (2 hafta): [Modules]
+• Sprint 4 (1 hafta): Polish + Launch
+
+Tahmini toplam süre: ~X hafta
+
+Bu modül haritası ve sprint planı uygun mu?
+Eklemek/çıkarmak/birleştirmek istediğin modüller var mı?
+```
+
+**Wait for user confirmation.** Adjust if needed, then continue generating all remaining files automatically.
+
 ### Step 3.4: API & Microservices
 
 **`05_API_CONTRACTS.md`**:
@@ -254,7 +388,7 @@ Read `references/database_patterns.md` for schema design patterns.
 - Request/response JSON schemas
 - Error codes
 
-**`06_MICROSERVICE_MAP.md`**:
+**`06_MICROSERVICE_MAP.md`** (based on confirmed module map):
 - Each feature → isolated micro-module
 - Responsibility, dependencies, tables, endpoints, screens, complexity
 - Internal folder structure per module
